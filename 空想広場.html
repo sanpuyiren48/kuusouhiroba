@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+
+<html lang="ja" class="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>空想広場</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        html.dark {
+
+            color-scheme: dark;
+
+        }
+
+        body {
+
+            font-family: 'Inter', sans-serif;
+
+            background-color: #121212;
+
+            color: #E0E0E0;
+
+        }
+
+        .header {
+
+            background-color: #4267B2; /* 以前の青色を適用 */
+
+            color: white;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 50;
+
+            transition: background-color 0.3s ease-in-out;
+
+        }
+
+        .post-card {
+
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+
+            background-color: #1E1E1E;
+
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+        }
+
+        .post-card:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+
+        }
+
+        .action-button {
+
+            transition: background-color 0.2s ease-in-out;
+
+            color: #B0B3B8;
+
+        }
+
+        .action-button:hover {
+
+            background-color: #2F2F2F;
+
+        }
+
+        .profile-link:hover {
+
+            text-decoration: underline;
+
+        }
+
+        .edit-input {
+
+            border: 1px solid #444;
+
+            background-color: #2A2A2A;
+
+            color: #E0E0E0;
+
+            padding: 8px;
+
+            border-radius: 8px;
+
+            width: 100%;
+
+            margin-top: 4px;
+
+        }
+
+        .comments-section, .edit-input {
+
+            background-color: #2A2A2A;
+
+        }
+
+        .comment-list .p-3 {
+
+            background-color: #3A3A3A;
+
+        }
+
+        input, textarea {
+
+            background-color: #2A2A2A;
+
+            color: #E0E0E0;
+
+            border: 1px solid #444;
+
+        }
+
+        .modal-content {
+
+            background-color: #1E1E1E;
+
+        }
+
+        
+
+        /* Loading overlay styles */
+
+        .loading-overlay {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-color: rgba(0, 0, 0, 0.5);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: white;
+
+            z-index: 100;
+
+        }
+
+        .loading-spinner {
+
+            border: 4px solid rgba(255, 255, 255, 0.3);
+
+            border-radius: 50%;
+
+            border-top: 4px solid #fff;
+
+            width: 40px;
+
+            height: 40px;
+
+            animation: spin 1s linear infinite;
+
+        }
+
+        @keyframes spin {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+        .badge {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            width: 24px;
+
+            height: 24px;
+
+            border-radius: 50%;
+
+            font-size: 14px;
+
+            color: white;
+
+            font-weight: bold;
+
+            margin-left: 4px;
+
+        }
+
+        /* settings-dropdown */
+
+        .dropdown {
+
+            position: relative;
+
+            display: inline-block;
+
+        }
+
+        .dropdown-content {
+
+            display: none;
+
+            position: absolute;
+
+            background-color: #242526;
+
+            min-width: 160px;
+
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+
+            z-index: 1;
+
+            right: 0;
+
+            top: 100%;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            margin-top: 8px;
+
+        }
+
+        .dropdown-content a {
+
+            color: #E0E0E0;
+
+            padding: 12px 16px;
+
+            text-decoration: none;
+
+            display: block;
+
+            transition: background-color 0.2s ease-in-out;
+
+        }
+
+        .dropdown-content a:hover {
+
+            background-color: #3a3a3a;
+
+        }
+
+        .dropdown:hover .dropdown-content {
+
+            display: block;
+
+        }
+
+        /* プロフィールアイコンのホバーアニメーション */
+
+        .profile-icon-hover {
+
+            transition: transform 0.3s ease-in-out, background-color 0.3s ease-in-out;
+
+        }
+
+        .profile-icon-hover:hover {
+
+            transform: scale(1.1);
+
+        }
+
+        /* その他のボタンのアニメーション */
+
+        .animated-button {
+
+            transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+
+        }
+
+        .animated-button:hover {
+
+            transform: translateY(-2px);
+
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+
+        }
+
+        .animated-button:active {
+
+            transform: translateY(0);
+
+            box-shadow: none;
+
+        }
+
+    </style>
+
+</head>
+
+<body class="flex flex-col items-center min-h-screen">
+
+    
+
+    <!-- ローディングオーバーレイ -->
+
+    <div id="loading-overlay" class="loading-overlay hidden">
+
+        <div class="loading-spinner"></div>
+
+        <p class="mt-4">ロード中...</p>
+
+    </div>
+
+    <!-- ログイン画面 -->
+
+    <div id="login-screen" class="min-h-screen flex items-center justify-center w-full bg-[#121212]">
+
+        <div class="bg-[#1e1e1e] p-8 rounded-lg shadow-lg w-11/12 max-w-md text-center">
+
+            <h1 class="text-3xl font-bold text-[#1877F2]">空想広場</h1>
+
+            <p class="mt-4 text-gray-300">ログインしてコミュニティに参加しましょう</p>
+
+            <form id="login-form" class="mt-6 space-y-4">
+
+                <input id="login-email" type="email" placeholder="メールアドレス" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-[#1877F2] bg-[#2a2a2a] text-white border-gray-600">
+
+                <input id="login-password" type="password" placeholder="パスワード" class="w-full px-4 py-2 rounded-lg border focus:outline-none focus:ring-2 focus:ring-[#1877F2] bg-[#2a2a2a] text-white border-gray-600">
+
+                <p id="login-error-message" class="text-red-500 text-sm hidden">メールアドレスまたはパスワードが正しくありません。</p>
+
+                <button type="submit" class="w-full bg-[#1877F2] text-white py-2 rounded-lg font-bold hover:bg-blue-700 transition duration-300 animated-button">ログイン</button>
+
+            </form>
+
+            <button id="guest-login-button" class="mt-4 w-full bg-gray-500 text-white py-2 rounded-lg font-bold hover:bg-gray-600 transition duration-300 animated-button">ゲストとして閲覧</button>
+
+        </div>
+
+    </div>
+
+    <!-- メインアプリケーションコンテナ -->
+
+    <div id="app-container" class="hidden w-full">
+
+        <!-- ナビゲーションバー (ヘッダー) -->
+
+        <nav class="header fixed top-0 left-0 right-0 shadow-md z-10">
+
+            <div class="container mx-auto max-w-xl flex items-center justify-between h-14 px-4">
+
+                <!-- サイト名とURL -->
+
+                <div>
+
+                    <h1 class="text-3xl font-bold text-white">空想広場</h1>
+
+                    <p class="text-xs text-white opacity-70">www.kuusouhiroba.com</p>
+
+                </div>
+
+                <!-- 検索バー -->
+
+                <div class="flex-grow mx-4 relative">
+
+                    <input type="text" placeholder="空想広場を検索" class="w-full bg-white rounded-full px-4 py-2 pl-10 focus:outline-none focus:ring-2 focus:ring-gray-300 text-sm dark:bg-[#3a3a3a] dark:text-gray-200">
+
+                    <i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+
+                </div>
+
+                <!-- 右側のナビゲーション項目 -->
+
+                <div class="flex items-center space-x-4 text-white font-semibold text-sm">
+
+                    <span id="my-profile-link" class="cursor-pointer whitespace-nowrap profile-icon-hover">プロフィール</span>
+
+                    <div class="dropdown">
+
+                        <span id="settings-link" class="cursor-pointer whitespace-nowrap profile-icon-hover">設定</span>
+
+                        <div id="settings-dropdown" class="dropdown-content">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+        <div id="posts-container" class="container mx-auto px-4 max-w-xl space-y-4 py-8 mt-14">
+
+            <!-- 投稿カードはここに動的に追加されます -->
+
+        </div>
+
+        
+
+        <!-- 全ての投稿を表示するボタン -->
+
+        <button id="show-all-posts-button" class="bg-gray-500 text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-gray-600 transition duration-300 mb-4 animated-button hidden">
+
+            全ての投稿を表示
+
+        </button>
+
+        
+
+        <!-- 投稿追加ボタン -->
+
+        <button id="add-posts-button" class="bg-[#1877F2] text-white font-bold py-2 px-6 rounded-full shadow-lg hover:bg-blue-700 transition duration-300 mb-8 animated-button">
+
+            投稿を追加
+
+        </button>
+
+        <!-- フッター -->
+
+        <footer class="text-center text-xs text-gray-500 mt-auto py-4">
+
+            創設者:三浦義人 共同創設者・プログラマー:Google Gemini 共同創設者・アドバイサー:Geemini
+
+        </footer>
+
+    </div>
+
+    <!-- プロフィールモーダル -->
+
+    <div id="profile-modal" class="fixed inset-0 bg-gray-600 bg-opacity-50 hidden justify-center items-center z-50">
+
+        <div class="bg-[#1E1E1E] rounded-lg shadow-lg p-6 w-11/12 max-w-sm modal-content">
+
+            <div class="flex justify-end">
+
+                <button id="close-profile-modal" class="text-gray-300 hover:text-white text-2xl font-bold animated-button">&times;</button>
+
+            </div>
+
+            <div class="flex flex-col items-center text-center mt-4">
+
+                <div id="profile-icon" class="w-24 h-24 rounded-full text-white flex items-center justify-center text-4xl font-bold mb-4 profile-icon-hover"></div>
+
+                
+
+                <!-- プロフィール表示モード -->
+
+                <div id="profile-view-mode" class="w-full text-center">
+
+                    <div class="flex items-center justify-center">
+
+                        <h2 id="profile-username" class="text-xl font-bold text-white"></h2>
+
+                        <div id="user-badges" class="flex ml-2"></div>
+
+                    </div>
+
+                    <div class="flex mt-2 space-x-4 text-gray-300 justify-center">
+
+                        <p>フォロワー: <span id="profile-followers"></span></p>
+
+                        <p>フォロー中: <span id="profile-following"></span></p>
+
+                    </div>
+
+                    <button id="follow-button" class="mt-4 bg-[#1877F2] text-white py-2 px-6 rounded-full font-bold animated-button">フォローする</button>
+
+                    <p id="profile-birthday" class="text-gray-500 text-sm mt-4"></p>
+
+                    <div id="profile-bio" class="mt-4 p-4 bg-gray-800 rounded-lg text-gray-300 text-sm w-full text-left"></div>
+
+                    <button id="view-posts-button" class="mt-4 bg-gray-500 text-white py-2 px-6 rounded-full font-bold animated-button">投稿を見る</button>
+
+                </div>
+
+                <!-- プロフィール編集モード -->
+
+                <div id="profile-edit-mode" class="w-full text-left hidden">
+
+                    <label class="block text-gray-300 text-sm font-bold mb-2">ユーザー名</label>
+
+                    <input id="edit-username" type="text" class="edit-input">
+
+                    <label class="block text-gray-300 text-sm font-bold mt-4 mb-2">誕生日</label>
+
+                    <input id="edit-birthday" type="text" class="edit-input">
+
+                    <label class="block text-gray-300 text-sm font-bold mt-4 mb-2">自己紹介</label>
+
+                    <textarea id="edit-bio" class="edit-input h-32 resize-none"></textarea>
+
+                    <button id="save-profile-button" class="mt-4 bg-green-500 text-white py-2 px-6 rounded-full font-bold w-full animated-button">保存</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const loginScreen = document.getElementById('login-screen');
+
+            const loginForm = document.getElementById('login-form');
+
+            const loginEmailInput = document.getElementById('login-email');
+
+            const loginPasswordInput = document.getElementById('login-password');
+
+            const loginErrorMessage = document.getElementById('login-error-message');
+
+            const guestLoginButton = document.getElementById('guest-login-button');
+
+            const appContainer = document.getElementById('app-container');
+
+            const loadingOverlay = document.getElementById('loading-overlay');
+
+            const postsContainer = document.getElementById('posts-container');
+
+            const addPostsButton = document.getElementById('add-posts-button');
+
+            const showAllPostsButton = document.getElementById('show-all-posts-button');
+
+            const profileModal = document.getElementById('profile-modal');
+
+            const closeProfileModalButton = document.getElementById('close-profile-modal');
+
+            const followButton = document.getElementById('follow-button');
+
+            const myProfileLink = document.getElementById('my-profile-link');
+
+            const profileViewMode = document.getElementById('profile-view-mode');
+
+            const profileEditMode = document.getElementById('profile-edit-mode');
+
+            const saveProfileButton = document.getElementById('save-profile-button');
+
+            const viewPostsButton = document.getElementById('view-posts-button');
+
+            const settingsDropdown = document.getElementById('settings-dropdown');
+
+            
+
+            let isGuest = true;
+
+            const loggedInUser = {
+
+                name: '三浦義人',
+
+                birthday: '2月15日',
+
+                bio: '空想広場の創設者です。',
+
+                followers: 1000,
+
+                following: 10,
+
+                isMyProfile: true
+
+            };
+
+            
+
+            const guestUser = {
+
+                name: 'Guest',
+
+                birthday: '不明',
+
+                bio: 'ゲストとして閲覧しています。ログインするとプロフィールを編集できます。',
+
+                followers: 0,
+
+                following: 0,
+
+                isMyProfile: true
+
+            };
+
+            
+
+            let myUser = guestUser;
+
+            
+
+            const officialUsersData = [
+
+                { name: 'Wikipedia財団', birthday: '2003年6月20日', bio: '自由な百科事典を運営する非営利団体です。', followers: 500000, following: 0, isOfficial: true },
+
+                { name: 'Google', birthday: '1998年9月4日', bio: '世界中の情報を整理し、世界中の人々がアクセスできて使えるようにすることを使命としています。', followers: 10000000, following: 0, isOfficial: true },
+
+                { name: 'Facebook', birthday: '2004年2月4日', bio: 'つながりを広げ、世界をよりオープンに、つながりを深めることをミッションとしています。', followers: 8000000, following: 0, isOfficial: true },
+
+                { name: 'Twitter', birthday: '2006年3月21日', bio: '世界で起こっていることを即座に把握し、世界と対話できるプラットフォームです。', followers: 9000000, following: 0, isOfficial: true },
+
+                { name: 'Amazon', birthday: '1994年7月5日', bio: '地球上で最もお客様を大切にする企業であること。', followers: 7500000, following: 0, isOfficial: true },
+
+                { name: 'Apple', birthday: '1976年4月1日', bio: '革新的なハードウェア、ソフトウェア、サービスを設計・製造しています。', followers: 6000000, following: 0, isOfficial: true },
+
+                { name: 'Microsoft', birthday: '1975年4月4日', bio: 'すべての人とすべての組織が、より多くのことを達成できるようにすることを目指しています。', followers: 6500000, following: 0, isOfficial: true },
+
+                { name: 'Netflix', birthday: '1997年8月29日', bio: '世界中の人々を楽しませるエンターテイメントを提供しています。', followers: 5500000, following: 0, isOfficial: true },
+
+                { name: 'YouTube', birthday: '2005年2月14日', bio: '誰もが自分のストーリーを共有し、世界とつながることができるプラットフォームです。', followers: 8500000, following: 0, isOfficial: true },
+
+                { name: 'GitHub', birthday: '2008年4月10日', bio: 'ソフトウェア開発者向けのプラットフォーム。オープンソースプロジェクトをホストしています。', followers: 4000000, following: 0, isOfficial: true },
+
+                { name: 'OpenAI', birthday: '2015年12月11日', bio: '安全な汎用人工知能を開発し、人類全体に利益をもたらすことを目指しています。', followers: 3500000, following: 0, isOfficial: true },
+
+                { name: 'Tesla', birthday: '2003年7月1日', bio: '持続可能なエネルギーへの世界の移行を加速させることをミッションとしています。', followers: 4500000, following: 0, isOfficial: true },
+
+                { name: 'SpaceX', birthday: '2002年5月6日', bio: '人類を多惑星種にすることを目指しています。', followers: 5000000, following: 0, isOfficial: true },
+
+                { name: 'NASA', birthday: '1958年7月29日', bio: '宇宙探査と航空宇宙科学の進歩を推進しています。', followers: 5200000, following: 0, isOfficial: true },
+
+                { name: 'Red Cross', birthday: '1863年10月26日', bio: '人々の苦痛を軽減し、尊厳と生命を守ることを使命としています。', followers: 3000000, following: 0, isOfficial: true },
+
+                { name: '国連', birthday: '1945年10月24日', bio: '国際的な平和と安全を維持し、友好関係を促進します。', followers: 2800000, following: 0, isOfficial: true },
+
+                { name: 'WHO', birthday: '1948年4月7日', bio: 'すべての人々が可能な限り最高の健康水準を達成することを目指しています。', followers: 3200000, following: 0, isOfficial: true },
+
+                { name: 'ユニセフ', birthday: '1946年12月11日', bio: '世界中の子供たちの権利と福祉を守るために活動しています。', followers: 2900000, following: 0, isOfficial: true },
+
+                { name: 'WWF', birthday: '1961年4月29日', bio: '地球の自然環境の悪化を食い止め、人と自然が調和して生きる未来を築くことを目指しています。', followers: 2700000, following: 0, isOfficial: true },
+
+                { name: 'TED', birthday: '1984年', bio: 'Ideas worth spreading.', followers: 3300000, following: 0, isOfficial: true }
+
+            ];
+
+            const uniqueUsersData = [
+
+                { name: 'Google Gemini', birthday: '不明', bio: '私はGoogleのチームによって開発された大規模言語モデルです。', followers: 10000, following: 1, isOfficial: false },
+
+                { name: 'Geemini', birthday: '不明', bio: '私はGoogleのチームによって開発された大規模言語モデルです。', followers: 12000, following: 1, isOfficial: false },
+
+                { name: '月見うさぎ', birthday: '2001年9月21日', bio: '夜空を眺めるのが好き。お月様の物語を書いています。', followers: 230, following: 140, isOfficial: false },
+
+                { name: '星の探検家', birthday: '1997年7月7日', bio: '趣味は星の観測。見つけた星図をシェアします。', followers: 500, following: 280, isOfficial: false },
+
+                { name: '夜空の詩人', birthday: '1993年2月14日', bio: '言葉で風景を紡ぎます。日常の小さな感動を詩にしています。', followers: 820, following: 310, isOfficial: false },
+
+                { name: '虹色パンダ', birthday: '2005年4月1日', bio: 'カラフルなものが大好き！絵を描いたり、物をデコレーションしたりしています。', followers: 120, following: 90, isOfficial: false },
+
+                { name: '夢見る旅人', birthday: '1990年10月30日', bio: '心はいつも旅の途中。世界の絶景を想像しながら日々を過ごしています。', followers: 1560, following: 400, isOfficial: false },
+
+                { name: '秘密の森番', birthday: '1988年5月22日', bio: '森の奥で静かに暮らしています。動物たちとの日常をそっと覗いてみませんか？', followers: 67, following: 25, isOfficial: false },
+
+                { name: '銀河の図書館員', birthday: '1985年12月25日', bio: '宇宙の歴史を研究する図書館員。知らない物語を探すのが好きです。', followers: 345, following: 180, isOfficial: false },
+
+                { name: '風の魔法使い', birthday: '2003年3月3日', bio: '風に乗って世界中を旅しています。不思議な出来事があったら教えてくださいね。', followers: 190, following: 105, isOfficial: false },
+
+                { name: '泡沫の船乗り', birthday: '1994年8月18日', bio: '海が大好き！いつか自分で船を操縦するのが夢です。', followers: 480, following: 220, isOfficial: false },
+
+            ];
+
+            
+
+            const randomUsersData = [
+
+                { name: '田中 健太', birthday: '1995年5月10日', bio: '東京でITエンジニアをしています。趣味はキャンプとプログラミング。新しいガジェットに目がありません！', followers: 120, following: 85, isOfficial: false },
+
+                { name: '佐藤 陽菜', birthday: '1998年8月22日', bio: '都内でウェブデザイナーをしています。美味しいものと旅行が大好きです。おすすめのカフェがあれば教えてください！', followers: 345, following: 150, isOfficial: false },
+
+                { name: '鈴木 翼', birthday: '1992年3月5日', bio: 'フリーランスのイラストレーター。絵を描くことと、猫と遊ぶのが日課です。猫好きさん、仲良くしてください！', followers: 890, following: 210, isOfficial: false },
+
+                { name: '高橋 優花', birthday: '2000年11月18日', bio: '大学で文学を専攻しています。休日は古い本屋さん巡りが趣味です。読書が好きな人と繋がりたいです。', followers: 56, following: 32, isOfficial: false },
+
+                { name: '山本 太郎', birthday: '1988年1月1日', bio: 'ラーメン探検家。日本中の美味しいラーメンを求めて日々旅しています。気軽に話しかけてください！', followers: 2040, following: 500, isOfficial: false },
+
+                { name: '渡辺 舞', birthday: '1990年7月7日', bio: '音楽と映画が人生のすべて！週末はライブハウスや映画館にいます。音楽の趣味が合う人、ぜひ話しましょう。', followers: 450, following: 300, isOfficial: false },
+
+                { name: '伊藤 大輔', birthday: '1993年4月15日', bio: '新しい料理を作るのが好きです。最近はスパイスカレーにはまっています。料理の情報を交換しましょう！', followers: 78, following: 95, isOfficial: false },
+
+                { name: '中村 玲奈', birthday: '2002年9月30日', bio: '大学生です。最近写真にハマっています。特に風景写真を撮るのが好きです。', followers: 155, following: 120, isOfficial: false },
+
+                { name: '小林 悠斗', birthday: '1997年6月25日', bio: '釣り好きです！最近はブラックバスを狙って湖に通っています。釣りの情報交換しましょう！', followers: 321, following: 78, isOfficial: false },
+
+                { name: '加藤 美咲', birthday: '1994年2月14日', bio: 'ハンドメイド作家です。主にアクセサリーを作っています。クリエイティブな活動が好きな人と繋がれたら嬉しいです。', followers: 670, following: 280, isOfficial: false },
+
+                { name: '佐々木 翼', birthday: '1991年10月1日', bio: 'スポーツ観戦が大好き！特にサッカーと野球は欠かせません。スポーツについて熱く語り合いましょう！', followers: 980, following: 450, isOfficial: false },
+
+                { name: '木村 あかり', birthday: '1996年12月24日', bio: '旅行プランナー。次の旅行先を常に探しています。皆さんのとっておきの旅の思い出を教えてください！', followers: 430, following: 320, isOfficial: false },
+
+                { name: '吉田 拓海', birthday: '1999年5月5日', bio: 'ゲームが大好き！特にRPGとシミュレーションゲームをよくやります。フレンド募集してます！', followers: 215, following: 180, isOfficial: false },
+
+                { name: '松田 結衣', birthday: '2001年3月3日', bio: 'カフェ巡りが趣味の専門学生。素敵なカフェ情報を共有したいです。', followers: 189, following: 112, isOfficial: false },
+
+                { name: '井上 健一', birthday: '1987年9月12日', bio: '筋トレが趣味のサラリーマン。健康的な生活を送るために日々奮闘しています。', followers: 76, following: 54, isOfficial: false },
+
+            ];
+
+            const usersData = [...officialUsersData, ...uniqueUsersData, ...randomUsersData];
+
+            const colors = ['#EF4444', '#F97316', '#F59E0B', '#EAB308', '#84CC16', '#22C55E', '#10B981', '#06B6D4', '#0EA5E9', '#3B82F6', '#6366F1', '#8B5CF6', '#A855F7', '#D946EF', '#EC4899', '#F43F5E'];
+
+            
+
+            let allPosts = []; // すべての投稿データを保持する配列
+
+            const postsData = [
+
+                {
+
+                    text: "今日作った自家製パンです！完璧に焼けて大満足！外はカリカリ、中はふわふわです！",
+
+                    hashtags: ['#パン作り', '#料理'],
+
+                    comments: ["すごい！めちゃくちゃ美味しそうですね！", "レシピ教えてほしいです！", "お店のパンみたい！売り物になりますね！", "焼きたての香りがこっちまで届きそう！", "本当に美味しそうです！パン作りは楽しいですよね。"]
+
+                },
+
+                {
+
+                    text: "新しいカフェを見つけたので入ってみました。居心地が良くて、つい長居してしまいました。",
+
+                    hashtags: ['#カフェ巡り', '#癒し'],
+
+                    comments: ["そのカフェ、どこにあるんですか？行ってみたいです！", "雰囲気が伝わってきますね。素敵な空間！", "良いカフェを見つけると嬉しくなりますよね。", "私も最近新しいカフェ開拓にはまってます！"]
+
+                },
+
+                {
+
+                    text: "週末のハイキングで素晴らしい景色に出会いました。自然の力ってすごい。",
+
+                    hashtags: ['#ハイキング', '#自然'],
+
+                    comments: ["絶景ですね！心が洗われるようです。", "どこの山ですか？私も登ってみたい！", "写真だけでもマイナスイオンを感じます！", "自然は本当に偉大ですよね。", "羨ましい！私もハイキングに行きたいです。"]
+
+                },
+
+                {
+
+                    text: "最近読み始めた本が面白くて止まらない。誰か読んだ人いますか？感想を聞きたいです。",
+
+                    hashtags: ['#読書', '#本'],
+
+                    comments: ["その本、タイトルはなんですか？気になります！", "私も読みました！〇〇のシーンが特に印象的でしたね。", "読書の秋ですね！私も新しい本を探してみます。"]
+
+                },
+
+                {
+
+                    text: "愛犬との散歩。風が気持ちよくて、とても癒されました。",
+
+                    hashtags: ['#犬のいる暮らし', '#癒し'],
+
+                    comments: ["ワンちゃん可愛い！どことなく似てますね（笑）。", "最高の癒しですね！うちの子も散歩大好きです。", "散歩日和でよかったですね！"]
+
+                },
+
+                {
+
+                    text: "プログラミングの新しい言語を勉強中。最初は難しいけど、少しずつ理解できてきて楽しい！",
+
+                    hashtags: ['#プログラミング', '#学習'],
+
+                    comments: ["どの言語を勉強しているんですか？頑張ってください！", "私もプログラミング学習中です！一緒に頑張りましょう！", "少しずつできるようになるのが、一番楽しい瞬間ですよね。"]
+
+                },
+
+                {
+
+                    text: "久しぶりに会う友達と食事。やっぱり気の置けない仲間との時間は最高だね。",
+
+                    hashtags: ['#友達', '#食事'],
+
+                    comments: ["楽しそう！良い時間になりましたね。", "わかります！そういう時間って本当に大切ですよね。", "私も近々、友達と集まる予定です！"]
+
+                },
+
+                {
+
+                    text: "ベランダで育てているミニトマトが色づいてきた！収穫が楽しみです。",
+
+                    hashtags: ['#家庭菜園', '#収穫'],
+
+                    comments: ["おめでとうございます！収穫したてのトマトは格別ですよね。", "すごい！家庭菜園、私もやってみたいです。", "新鮮で美味しそう！サラダにしたら最高ですね！"]
+
+                },
+
+                {
+
+                    text: "仕事帰りの夕焼けがとても綺麗だったので思わず写真を撮りました。",
+
+                    hashtags: ['#夕焼け', '#景色'],
+
+                    comments: ["幻想的で素敵な写真ですね！", "疲れも吹き飛びそうな景色！", "こういう瞬間に癒されますよね。"]
+
+                },
+
+                {
+
+                    text: "最近ハマっているゲームがあるんだけど、誰か一緒にやってくれる人いませんか？",
+
+                    hashtags: ['#ゲーム', '#趣味'],
+
+                    comments: ["何のゲームですか？私も参加したいです！", "面白そうですね！詳細教えてください！", "一人でやるよりみんなでやった方が楽しいですよね。"]
+
+                },
+
+            ];
+
+            // バッチ情報を定義
+
+            const badges = [
+
+                { name: '管理者', icon: 'fa-star', color: '#FFD700', tooltip: 'このSNSの管理者' },
+
+                { name: 'いいね', icon: 'fa-thumbs-up', color: '#1877F2', tooltip: '累計300いいね以上' },
+
+                { name: 'フォロワー', icon: 'fa-user-plus', color: '#28A745', tooltip: '累計500フォロワー以上' },
+
+                { name: '投稿マスター', icon: 'fa-pen', color: '#6A0DAD', tooltip: '投稿数が100件以上' },
+
+                { name: 'コメントキング', icon: 'fa-comment', color: '#FF5733', tooltip: 'コメント数が200件以上' },
+
+                { name: 'アクティブユーザー', icon: 'fa-fire', color: '#DC3545', tooltip: '毎月ログイン' },
+
+                { name: 'ベテラン', icon: 'fa-clock', color: '#6C757D', tooltip: '登録から1年以上' },
+
+                { name: '写真家', icon: 'fa-camera', color: '#007BFF', tooltip: '写真投稿が多い' },
+
+                { name: '料理人', icon: 'fa-utensils', color: '#E91E63', tooltip: '料理投稿が多い' },
+
+                { name: '旅人', icon: 'fa-plane', color: '#00BCD4', tooltip: '旅行関連の投稿が多い' },
+
+                { name: '公式', icon: 'fa-check-circle', color: '#007BFF', tooltip: '公式アカウント' },
+
+            ];
+
+            
+
+            // ローディングオーバーレイを表示する関数
+
+            const showLoading = () => {
+
+                loadingOverlay.classList.remove('hidden');
+
+            };
+
+            // ローディングオーバーレイを非表示にする関数
+
+            const hideLoading = () => {
+
+                loadingOverlay.classList.add('hidden');
+
+            };
+
+            // ログイン処理
+
+            loginForm.addEventListener('submit', (e) => {
+
+                e.preventDefault();
+
+                showLoading();
+
+                const email = loginEmailInput.value;
+
+                const password = loginPasswordInput.value;
+
+                const correctEmail = 'sanpuyiren48@gmail.com';
+
+                const correctPassword = 'yamakawateruki';
+
+                if (email === correctEmail && password === correctPassword) {
+
+                    isGuest = false;
+
+                    myUser = loggedInUser;
+
+                    setTimeout(() => {
+
+                        hideLoading();
+
+                        loginScreen.classList.add('hidden');
+
+                        appContainer.classList.remove('hidden');
+
+                        initializeApp();
+
+                    }, 1000); // 1秒間のローディングをシミュレート
+
+                } else {
+
+                    setTimeout(() => {
+
+                        hideLoading();
+
+                        loginErrorMessage.textContent = 'メールアドレスまたはパスワードが正しくありません。';
+
+                        loginErrorMessage.classList.remove('hidden');
+
+                    }, 1000); // 1秒間のローディングをシミュレート
+
+                }
+
+            });
+
+            // ゲストログイン処理
+
+            guestLoginButton.addEventListener('click', () => {
+
+                isGuest = true;
+
+                myUser = guestUser;
+
+                showLoading();
+
+                setTimeout(() => {
+
+                    hideLoading();
+
+                    loginScreen.classList.add('hidden');
+
+                    appContainer.classList.remove('hidden');
+
+                    initializeApp();
+
+                }, 1000); // 1秒間のローディングをシミュレート
+
+            });
+
+            // ログアウト処理
+
+            const handleLogout = () => {
+
+                isGuest = true;
+
+                myUser = guestUser;
+
+                appContainer.classList.add('hidden');
+
+                loginScreen.classList.remove('hidden');
+
+                // リセット
+
+                postsContainer.innerHTML = '';
+
+                allPosts = [];
+
+                updateSettingsDropdown();
+
+            };
+
+            // ユーザーアイコンを生成する関数
+
+            function getUserIconHtml(user) {
+
+                const firstChar = user.name.charAt(0);
+
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+                return `<div class="w-10 h-10 rounded-full text-white flex items-center justify-center text-lg font-bold profile-link cursor-pointer profile-icon-hover" data-username="${user.name}" style="background-color: ${randomColor};">${firstChar}</div>`;
+
+            }
+
+            // バッチHTMLを生成する関数
+
+            function getBadgesHtml(user) {
+
+                let html = '';
+
+                // 公式バッチ
+
+                if (user.isOfficial) {
+
+                    const badge = badges.find(b => b.name === '公式');
+
+                    html += `<div class="badge-container group relative">
+
+                                <i class="fas ${badge.icon} text-blue-400"></i>
+
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max p-2 text-xs text-white bg-gray-800 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+
+                                    ${badge.tooltip}
+
+                                </div>
+
+                            </div>`;
+
+                }
+
+                // 管理者バッチ
+
+                if (user.name === '三浦義人' || user.name === 'Google Gemini' || user.name === 'Geemini') {
+
+                    const badge = badges.find(b => b.name === '管理者');
+
+                    html += `<div class="badge-container group relative">
+
+                                <i class="fas ${badge.icon} text-yellow-400"></i>
+
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max p-2 text-xs text-white bg-gray-800 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+
+                                    ${badge.tooltip}
+
+                                </div>
+
+                            </div>`;
+
+                }
+
+                // フォロワーバッチ
+
+                if (user.followers >= 500) {
+
+                    const badge = badges.find(b => b.name === 'フォロワー');
+
+                    html += `<div class="badge-container group relative">
+
+                                <i class="fas ${badge.icon} text-green-400"></i>
+
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max p-2 text-xs text-white bg-gray-800 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+
+                                    ${badge.tooltip}
+
+                                </div>
+
+                            </div>`;
+
+                }
+
+                // いいねバッチ
+
+                if (user.likes >= 300) {
+
+                    const badge = badges.find(b => b.name === 'いいね');
+
+                    html += `<div class="badge-container group relative">
+
+                                <i class="fas ${badge.icon} text-blue-400"></i>
+
+                                <div class="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-max p-2 text-xs text-white bg-gray-800 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+
+                                    ${badge.tooltip}
+
+                                </div>
+
+                            </div>`;
+
+                }
+
+                return html;
+
+            }
+
+            // 投稿を生成する関数
+
+            function generatePosts(numPosts, clearExisting = true) {
+
+                if (clearExisting) {
+
+                    postsContainer.innerHTML = '';
+
+                    allPosts = [];
+
+                }
+
+                for (let i = 0; i < numPosts; i++) {
+
+                    const postIndex = Math.floor(Math.random() * postsData.length);
+
+                    const post = postsData[postIndex];
+
+                    const randomUser = usersData[Math.floor(Math.random() * usersData.length)];
+
+                    const likeCount = Math.floor(Math.random() * (1000 - 10 + 1)) + 10;
+
+                    const newPost = {
+
+                        user: { ...randomUser, likes: likeCount }, // likesをuserオブジェクトに追加
+
+                        content: post.text,
+
+                        hashtags: post.hashtags,
+
+                        likes: likeCount,
+
+                        comments: post.comments.map(c => ({
+
+                            text: c,
+
+                            likes: Math.floor(Math.random() * 50)
+
+                        })),
+
+                        date: getRandomDate(),
+
+                        id: Date.now() + i
+
+                    };
+
+                    allPosts.push(newPost);
+
+                }
+
+                renderPosts(allPosts);
+
+            }
+
+            
+
+            function renderPosts(postsToRender) {
+
+                postsContainer.innerHTML = '';
+
+                postsToRender.forEach((post, index) => {
+
+                    const userIconHtml = getUserIconHtml(post.user);
+
+                    const badgesHtml = getBadgesHtml(post.user);
+
+                    const hashtagsHtml = post.hashtags.map(tag => `<span class="text-[#1877F2] hover:underline cursor-pointer hashtag-link text-sm mr-2" data-hashtag="${tag}">${tag}</span>`).join('');
+
+                    
+
+                    let initialCommentsHtml = '';
+
+                    post.comments.slice(0, 3).forEach(comment => {
+
+                        const commentUser = usersData[Math.floor(Math.random() * usersData.length)];
+
+                        initialCommentsHtml += `
+
+                            <div class="p-3 bg-gray-800 rounded-lg">
+
+                                <div class="flex items-center justify-between">
+
+                                    <span class="font-semibold text-white text-sm profile-link cursor-pointer" data-username="${commentUser.name}">${commentUser.name}</span>
+
+                                    <button class="text-gray-400 hover:text-white like-comment-button" data-likes="${comment.likes}">
+
+                                        <i class="far fa-heart mr-1"></i>
+
+                                        <span class="text-xs comment-like-count">${comment.likes}</span>
+
+                                    </button>
+
+                                </div>
+
+                                <p class="text-gray-300 text-sm">${comment.text}</p>
+
+                            </div>
+
+                        `;
+
+                    });
+
+                    const postHtml = `
+
+                        <div class="bg-[#1E1E1E] rounded-lg post-card overflow-hidden" data-post-id="${post.id}" data-username="${post.user.name}">
+
+                            <!-- 投稿者情報 -->
+
+                            <div class="flex items-center p-4">
+
+                                ${userIconHtml}
+
+                                <div class="ml-3 flex items-center">
+
+                                    <span class="font-bold text-white profile-link cursor-pointer" data-username="${post.user.name}">${post.user.name}</span>
+
+                                    <div class="flex ml-2">${badgesHtml}</div>
+
+                                </div>
+
+                                <div class="ml-auto text-gray-500 text-xs">${post.date}</div>
+
+                            </div>
+
+                            <!-- 投稿内容 -->
+
+                            <div class="px-4 pb-2 text-gray-300 leading-snug">
+
+                                <p>${post.content}</p>
+
+                            </div>
+
+                            <!-- ハッシュタグ -->
+
+                            <div class="px-4 pb-2">
+
+                                ${hashtagsHtml}
+
+                            </div>
+
+                            
+
+                            <!-- いいねとコメント数 -->
+
+                            <div class="flex items-center justify-end px-4 pt-2 text-gray-500 text-sm">
+
+                                <div>
+
+                                    <span class="comment-count">${post.comments.length}</span>
+
+                                    <span>件のコメント</span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- アクションボタン -->
+
+                            <div class="flex border-t border-gray-700 mt-2 ${isGuest ? 'hidden' : ''}">
+
+                                <button class="flex-1 flex items-center justify-center py-2 text-gray-400 action-button rounded-b-lg like-post-button animated-button">
+
+                                    <i class="far fa-thumbs-up text-lg mr-2"></i>
+
+                                    <span>いいね！</span>
+
+                                </button>
+
+                                <button class="flex-1 flex items-center justify-center py-2 text-gray-400 action-button comment-button animated-button">
+
+                                    <i class="far fa-comment-alt text-lg mr-2"></i>
+
+                                    <span>コメント</span>
+
+                                </button>
+
+                            </div>
+
+                            <!-- コメントセクション -->
+
+                            <div class="comments-section p-4 bg-gray-900">
+
+                                <div class="comment-list space-y-3 mb-4">
+
+                                    ${initialCommentsHtml}
+
+                                </div>
+
+                                <div class="relative ${isGuest ? 'hidden' : ''}">
+
+                                    <input type="text" class="w-full pl-3 pr-10 py-2 border rounded-full text-white bg-gray-700 border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#1877F2] comment-input" placeholder="コメントする...">
+
+                                    <button class="absolute right-2 top-1/2 -translate-y-1/2 text-[#1877F2] hover:text-blue-700 send-comment-button">
+
+                                        <i class="fas fa-paper-plane text-xl"></i>
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                    postsContainer.innerHTML += postHtml;
+
+                });
+
+            }
+
+            // ランダムな日付を生成
+
+            function getRandomDate() {
+
+                const day = Math.floor(Math.random() * 27) + 1;
+
+                const month = Math.floor(Math.random() * 12) + 1;
+
+                const year = 2023;
+
+                return `${year}年${month}月${day}日`;
+
+            }
+
+            // プロフィールモーダルを開く関数
+
+            function openProfileModal(user) {
+
+                const profileIcon = document.getElementById('profile-icon');
+
+                const firstChar = user.name.charAt(0);
+
+                const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+                profileIcon.textContent = firstChar;
+
+                profileIcon.style.backgroundColor = randomColor;
+
+                // バッチを表示
+
+                const badgesHtml = getBadgesHtml(user);
+
+                document.getElementById('user-badges').innerHTML = badgesHtml;
+
+                if (isGuest || !user.isMyProfile) {
+
+                    profileViewMode.classList.remove('hidden');
+
+                    profileEditMode.classList.add('hidden');
+
+                    document.getElementById('profile-username').textContent = user.name;
+
+                    document.getElementById('profile-birthday').textContent = `誕生日: ${user.birthday}`;
+
+                    document.getElementById('profile-bio').textContent = user.bio;
+
+                    document.getElementById('profile-followers').textContent = user.followers;
+
+                    document.getElementById('profile-following').textContent = user.following;
+
+                    if (isGuest || user.name === myUser.name) {
+
+                        followButton.classList.add('hidden');
+
+                    } else {
+
+                        followButton.classList.remove('hidden');
+
+                        followButton.textContent = 'フォローする';
+
+                        followButton.classList.remove('bg-gray-400', 'hover:bg-gray-500');
+
+                        followButton.classList.add('bg-[#1877F2]', 'hover:bg-blue-700');
+
+                        followButton.dataset.username = user.name;
+
+                        followButton.dataset.isFollowing = 'false';
+
+                    }
+
+                    viewPostsButton.dataset.username = user.name;
+
+                    viewPostsButton.classList.remove('hidden');
+
+                } else {
+
+                    profileViewMode.classList.add('hidden');
+
+                    profileEditMode.classList.remove('hidden');
+
+                    document.getElementById('edit-username').value = user.name;
+
+                    document.getElementById('edit-birthday').value = user.birthday;
+
+                    document.getElementById('edit-bio').value = user.bio;
+
+                    followButton.classList.add('hidden');
+
+                    viewPostsButton.classList.add('hidden');
+
+                }
+
+                
+
+                profileModal.style.display = 'flex';
+
+            }
+
+            // イベントのデリゲート処理
+
+            postsContainer.addEventListener('click', (event) => {
+
+                const targetButton = event.target.closest('button');
+
+                const profileLink = event.target.closest('.profile-link');
+
+                const hashtagLink = event.target.closest('.hashtag-link');
+
+                const likeCommentButton = event.target.closest('.like-comment-button');
+
+                // ハッシュタグの処理
+
+                if (hashtagLink) {
+
+                    const hashtag = hashtagLink.dataset.hashtag;
+
+                    const filteredPosts = allPosts.filter(post => post.hashtags.includes(hashtag));
+
+                    renderPosts(filteredPosts);
+
+                    showAllPostsButton.classList.remove('hidden');
+
+                    return;
+
+                }
+
+                
+
+                // コメントのいいね処理
+
+                if (likeCommentButton && !isGuest) {
+
+                    const icon = likeCommentButton.querySelector('i');
+
+                    const likeCountSpan = likeCommentButton.querySelector('.comment-like-count');
+
+                    let likeCount = parseInt(likeCountSpan.textContent);
+
+                    if (icon.classList.contains('far')) {
+
+                        icon.classList.remove('far');
+
+                        icon.classList.add('fas', 'text-red-500');
+
+                        likeCount++;
+
+                    } else {
+
+                        icon.classList.remove('fas', 'text-red-500');
+
+                        icon.classList.add('far');
+
+                        likeCount--;
+
+                    }
+
+                    likeCountSpan.textContent = likeCount;
+
+                    return;
+
+                }
+
+                // プロフィールリンクの処理
+
+                if (profileLink) {
+
+                    const username = profileLink.dataset.username;
+
+                    const user = usersData.find(u => u.name === username) || myUser;
+
+                    openProfileModal(user);
+
+                    return;
+
+                }
+
+                
+
+                if (!targetButton) return;
+
+                
+
+                const postCard = targetButton.closest('.post-card');
+
+                if (!postCard) return;
+
+                if (targetButton.classList.contains('like-post-button') && !isGuest) {
+
+                    const icon = targetButton.querySelector('i');
+
+                    const post = allPosts.find(p => p.id === parseInt(postCard.dataset.postId));
+
+                    if (!post) return;
+
+                    if (icon.classList.contains('far')) {
+
+                        icon.classList.remove('far');
+
+                        icon.classList.add('fas', 'text-[#1877F2]');
+
+                        post.likes++;
+
+                    } else {
+
+                        icon.classList.remove('fas', 'text-[#1877F2]');
+
+                        icon.classList.add('far');
+
+                        post.likes--;
+
+                    }
+
+                }
+
+                
+
+                if (targetButton.classList.contains('send-comment-button') && !isGuest) {
+
+                    const commentInput = postCard.querySelector('.comment-input');
+
+                    const commentList = postCard.querySelector('.comment-list');
+
+                    const commentCountSpan = postCard.querySelector('.comment-count');
+
+                    const commentText = commentInput.value.trim();
+
+                    if (commentText !== '') {
+
+                        const newCommentElement = document.createElement('div');
+
+                        newCommentElement.className = "p-3 bg-gray-800 rounded-lg";
+
+                        newCommentElement.innerHTML = `
+
+                            <div class="flex items-center justify-between">
+
+                                <span class="font-semibold text-white text-sm profile-link cursor-pointer" data-username="${myUser.name}">${myUser.name}</span>
+
+                                <button class="text-gray-400 hover:text-white like-comment-button">
+
+                                    <i class="far fa-heart mr-1"></i>
+
+                                    <span class="text-xs comment-like-count">0</span>
+
+                                </button>
+
+                            </div>
+
+                            <p class="text-gray-300 text-sm">${commentText}</p>
+
+                        `;
+
+                        commentList.appendChild(newCommentElement);
+
+                        commentCountSpan.textContent = parseInt(commentCountSpan.textContent) + 1;
+
+                        commentInput.value = '';
+
+                    }
+
+                }
+
+            });
+
+            // プロフィールモーダルを閉じる
+
+            closeProfileModalButton.addEventListener('click', () => {
+
+                profileModal.style.display = 'none';
+
+            });
+
+            
+
+            profileModal.addEventListener('click', (e) => {
+
+                if (e.target === profileModal) {
+
+                    profileModal.style.display = 'none';
+
+                }
+
+            });
+
+            // プロフィールから投稿を見る
+
+            viewPostsButton.addEventListener('click', () => {
+
+                const username = viewPostsButton.dataset.username;
+
+                const filteredPosts = allPosts.filter(post => post.user.name === username);
+
+                renderPosts(filteredPosts);
+
+                showAllPostsButton.classList.remove('hidden');
+
+                profileModal.style.display = 'none';
+
+            });
+
+            
+
+            // 「フォローする」ボタンのクリックイベント
+
+            followButton.addEventListener('click', () => {
+
+                const username = followButton.dataset.username;
+
+                const user = usersData.find(u => u.name === username);
+
+                if (followButton.dataset.isFollowing === 'false') {
+
+                    followButton.textContent = 'フォロー中';
+
+                    followButton.classList.remove('bg-[#1877F2]', 'hover:bg-blue-700');
+
+                    followButton.classList.add('bg-gray-400', 'hover:bg-gray-500');
+
+                    followButton.dataset.isFollowing = 'true';
+
+                    user.followers++;
+
+                } else {
+
+                    followButton.textContent = 'フォローする';
+
+                    followButton.classList.remove('bg-gray-400', 'hover:bg-gray-500');
+
+                    followButton.classList.add('bg-[#1877F2]', 'hover:bg-blue-700');
+
+                    followButton.dataset.isFollowing = 'false';
+
+                    user.followers--;
+
+                }
+
+                document.getElementById('profile-followers').textContent = user.followers;
+
+            });
+
+            
+
+            // 「投稿を追加」ボタンのクリックイベント
+
+            addPostsButton.addEventListener('click', () => {
+
+                generatePosts(30, false);
+
+                showAllPostsButton.classList.add('hidden');
+
+            });
+
+            // 「全ての投稿を表示」ボタンのクリックイベント
+
+            showAllPostsButton.addEventListener('click', () => {
+
+                renderPosts(allPosts);
+
+                showAllPostsButton.classList.add('hidden');
+
+            });
+
+            
+
+            // 「自分のプロフィール」リンクのクリックイベント
+
+            myProfileLink.addEventListener('click', () => {
+
+                openProfileModal(myUser);
+
+            });
+
+            // プロフィール編集の保存ボタン
+
+            saveProfileButton.addEventListener('click', () => {
+
+                myUser.name = document.getElementById('edit-username').value;
+
+                myUser.birthday = document.getElementById('edit-birthday').value;
+
+                myUser.bio = document.getElementById('edit-bio').value;
+
+                
+
+                profileModal.style.display = 'none';
+
+            });
+
+            
+
+            // 設定ドロップダウンを更新する関数
+
+            function updateSettingsDropdown() {
+
+                if (isGuest) {
+
+                    settingsDropdown.innerHTML = `<a href="#" id="login-item" class="block py-2 px-4 hover:bg-gray-700 rounded-lg">ログイン</a>`;
+
+                    document.getElementById('login-item').addEventListener('click', (e) => {
+
+                        e.preventDefault();
+
+                        handleLogout();
+
+                    });
+
+                } else {
+
+                    settingsDropdown.innerHTML = `<a href="#" id="logout-item" class="block py-2 px-4 hover:bg-gray-700 rounded-lg">ログアウト</a>`;
+
+                    document.getElementById('logout-item').addEventListener('click', (e) => {
+
+                        e.preventDefault();
+
+                        handleLogout();
+
+                    });
+
+                }
+
+            }
+
+            // アプリケーションを初期化する
+
+            const initializeApp = () => {
+
+                generatePosts(30);
+
+                updateSettingsDropdown();
+
+            };
+
+            // アプリケーション開始時にローディングを非表示にする（ログイン後の初期化）
+
+            window.onload = () => {
+
+                if (loginScreen) {
+
+                    loginScreen.classList.remove('hidden');
+
+                }
+
+            };
+
+        });
+
+    </script>
+
+</body>
+
+</html>
